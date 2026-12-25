@@ -1,10 +1,8 @@
-FROM linuxserver/qbittorrent
+FROM lscr.io/linuxserver/qbittorrent:4.4.3.1-r1-ls204
 
-ARG FILEBOT_VER=4.9.6
+ARG FILEBOT_VER=5.3.0
 
-RUN	apk update \
-	&& apk upgrade \
-	&& apk add --no-progress --no-cache chromaprint openjdk11 openjdk11-jre zlib-dev libzen \
+RUN	apk add --no-progress --no-cache chromaprint openjdk17-jre-headless zlib-dev libzen \
 	libzen-dev libmediainfo libmediainfo-dev \
 	&& mkdir -p /filebot /config/filebot/logs /downloads \
 	&& cd /filebot \
@@ -30,10 +28,11 @@ ENV FILES_CHECK_PERM=n
 
 # Define variables for Filebot:
 ENV FILEBOT_LANG=en \
-    FILEBOT_CONFLICT=auto \
-    FILEBOT_ACTION=copy \
+    FILEBOT_CONFLICT=fail \
+    FILEBOT_ACTION=duplicate \
     FILEBOT_ARTWORK=y \
     FILEBOT_PROCESS_MUSIC=y \
+    FILEBOT_LICENSE="/data/filebot/my-license.psm" \
     MUSIC_FORMAT={plex} \
     MOVIE_FORMAT={plex} \
     SERIE_FORMAT={plex} \

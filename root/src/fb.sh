@@ -5,8 +5,8 @@
 # touch /filebot/osdb.loggedin
 #fi
 
-# Set this to 1 if you want to customize the fb.sh script. So it won't be reset at restart.
-custom=0
+# Keep this safety-focused hook when the container restarts.
+custom=1
 
 /filebot/filebot.sh \
 -script fn:amc \
@@ -16,12 +16,13 @@ custom=0
 --conflict "$FILEBOT_CONFLICT" \
 --log-file /data/filebot/filebot.log \
 --def excludeList=/data/filebot/amc-exlude-list.txt \
--non-strict \
 --def \
 unsorted=y \
-music=/media/"$FILEBOT_PROCESS_MUSIC" \
+subtitles=en \
+seriesDB=TheMovieDB::TV \
+music="$FILEBOT_PROCESS_MUSIC" \
 musicFormat=/media/"$MUSIC_FORMAT" \
-artwork=/media/"$FILEBOT_ARTWORK" \
+artwork="$FILEBOT_ARTWORK" \
 movieFormat=/media/"$MOVIE_FORMAT" \
 seriesFormat=/media/"$SERIE_FORMAT" \
 animeFormat=/media/"$ANIME_FORMAT" \
